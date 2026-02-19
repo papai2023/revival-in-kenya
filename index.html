@@ -1,0 +1,206 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revival in Kenya | Home</title>
+<style>
+  :root {
+    --bg:#f3f5fb;
+    --panel:#ffffff;
+    --line:#e2e7f2;
+    --text:#1d2742;
+    --muted:#5a647d;
+    --navy:#1e2f57;
+    --gold:#f0b53e;
+    --green:#5a9b52;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;background:var(--bg);color:var(--text)}
+
+  .topbar{position:sticky;top:0;z-index:40;background:linear-gradient(90deg,rgba(34,44,73,.97),rgba(19,31,57,.97));color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}
+  .brand{display:flex;align-items:center;gap:10px;font-size:clamp(20px,1.7vw,32px);font-weight:800;white-space:nowrap}
+  .logo-badge{width:56px;height:36px;border-radius:8px;background-image:url("revival logo.jpg");background-size:cover;background-position:center;display:grid;place-items:center;color:transparent;font-size:0;font-weight:900}
+
+  .primary-menu{display:flex;gap:16px;align-items:center;margin-left:auto;flex-wrap:wrap}
+  .primary-menu a{color:#f7f7fa;text-decoration:none;font-weight:700;border-bottom:2px solid transparent;padding-bottom:2px}
+  .primary-menu a.active,.primary-menu a:hover{border-bottom-color:#fff}
+
+  .donate{border:0;background:var(--green);color:#fff;padding:10px 16px;border-radius:4px;font-weight:700;cursor:pointer}
+
+  .subbar{position:sticky;top:58px;z-index:35;background:#7a7f89;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);padding:10px 24px}
+  .secondary-menu{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}
+  .secondary-menu a{color:#dbe4ff;text-decoration:none;font-weight:700;padding:6px 10px;border-radius:999px;border:1px solid transparent}
+  .secondary-menu a.active,.secondary-menu a:hover{background:#294273;color:#fff;border-color:#4d6ba4}
+
+  .hero{min-height:390px;background-image:linear-gradient(rgba(11,18,36,.48),rgba(11,18,36,.48)),url("revival hero.jpg");background-size:cover;background-position:center;color:#fff;display:grid;align-content:center;padding:34px 24px}
+  .hero h1{margin:0 0 10px;font-size:clamp(32px,4vw,60px)}
+  .hero p{margin:0;max-width:950px;font-size:clamp(18px,1.5vw,27px);line-height:1.45}
+
+  .wrap{max-width:1240px;margin:0 auto;padding:24px 16px 42px}
+  .section{margin-top:18px}
+  .section-title{margin:0 0 12px;font-size:clamp(26px,2.3vw,40px);color:var(--navy)}
+  .lead{margin:0;color:var(--muted);font-size:clamp(16px,1.05vw,20px);line-height:1.6}
+
+  .grid{display:grid;gap:14px}
+  .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 8px 18px rgba(18,28,54,.06)}
+  .card h3{margin:0 0 8px;color:var(--navy);font-size:clamp(19px,1.2vw,25px)}
+  .card p{margin:0;color:#3f4962;line-height:1.55}
+  .chip{display:inline-block;background:#eef3ff;color:#355b90;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:8px}
+
+  .kpi{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .kpi strong{font-size:clamp(20px,1.5vw,30px);color:var(--navy)}
+  .kpi span{font-size:13px;color:#5f6a85;font-weight:700}
+
+  .cta-box{background:linear-gradient(120deg,#223764,#1a2a4f);color:#fff;border-radius:12px;padding:20px;border:1px solid rgba(255,255,255,.15)}
+  .cta-box h3{margin:0 0 6px;font-size:clamp(22px,1.7vw,34px)}
+  .cta-box p{margin:0 0 12px;line-height:1.5;color:#ecf1ff}
+  .btn{display:inline-block;text-decoration:none;border:0;border-radius:6px;padding:10px 14px;font-weight:700;cursor:pointer}
+  .btn.gold{background:var(--gold);color:#2f2b1f}
+  .btn.green{background:var(--green);color:#fff}
+
+  .photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .photo{height:190px;border-radius:8px;background-size:contain;background-position:center top;background-repeat:no-repeat;background-color:#101b35}
+  .photo:nth-child(1){background-image:linear-gradient(rgba(8,17,34,.22),rgba(8,17,34,.22)),url("revival 1.jpg")}
+  .photo:nth-child(2){background-image:linear-gradient(rgba(8,17,34,.22),rgba(8,17,34,.22)),url("revival 2.jpg")}
+  .photo:nth-child(3){background-image:linear-gradient(rgba(8,17,34,.22),rgba(8,17,34,.22)),url("revival 3.jpg")}
+  .photo:nth-child(4){background-image:linear-gradient(rgba(8,17,34,.22),rgba(8,17,34,.22)),url("revival 4.jpg")}
+  .photo:nth-child(5){background-image:linear-gradient(rgba(8,17,34,.22),rgba(8,17,34,.22)),url("revival 1.jpg")}
+  .photo:nth-child(6){background-image:linear-gradient(rgba(8,17,34,.22),rgba(8,17,34,.22)),url("revival 2.jpg")}
+
+  .list{margin:0;padding-left:18px;color:#3f4962;line-height:1.7}
+  .list li{margin:4px 0}
+
+  .timeline{display:grid;gap:10px}
+  .timeline .item{display:flex;gap:10px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+  .timeline .date{min-width:105px;font-weight:800;color:#355b90}
+
+  .prayer-form{display:grid;gap:10px}
+  .prayer-form input,.prayer-form select,.prayer-form textarea{width:100%;padding:11px 12px;border:1px solid #ced6e8;border-radius:6px;font:inherit}
+  .prayer-form textarea{min-height:110px;resize:vertical}
+  .hint{font-size:13px;color:#5e6781}
+  .success{display:none;background:#e9f8eb;border:1px solid #b9e0bf;color:#256739;padding:10px;border-radius:6px;font-weight:700}
+
+  .request-list{display:grid;gap:10px}
+  .request-item{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+  .request-item h4{margin:0 0 4px;color:var(--navy);font-size:16px}
+  .request-item p{margin:0;color:#44506d;line-height:1.5}
+  .meta{margin-top:6px;font-size:12px;color:#6d7690}
+
+  .footer{margin-top:24px;background:#132240;color:#fff;text-align:center;padding:16px}
+
+  @media (max-width:1000px){
+    .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:860px){
+    .topbar{justify-content:center}
+    .primary-menu{justify-content:center;margin-left:0}
+    .subbar{top:112px}
+  }
+  @media (max-width:720px){
+    .grid-4,.grid-3,.grid-2,.photo-grid{grid-template-columns:1fr}
+    .hero{padding:28px 16px}
+    .wrap{padding:18px 12px 32px}
+    .subbar{top:150px}
+  }
+</style>
+</head>
+<body data-page="home">
+  <header class="topbar">
+    <div class="brand"><div class="logo-badge">✝</div><span>Revival in Kenya</span></div>
+    <nav class="primary-menu">
+      <a data-page="home" href="index.html">Home</a>
+      <a data-page="about" href="about.html">About</a>
+      <a data-page="contact" href="contact.html">Contact</a>
+    </nav>
+    <button class="donate" onclick="location.href='prayer.html'">Donate</button>
+  </header>
+  <div class="subbar">
+    <nav class="secondary-menu">
+      <a data-page="mission" href="mission.html">Mission</a>
+      <a data-page="events" href="events.html">Events</a>
+      <a data-page="sermons" href="sermons.html">Sermons</a>
+      <a data-page="gallery" href="gallery.html">Gallery</a>
+      <a data-page="prayer" href="prayer.html">Prayer</a>
+    </nav>
+  </div>
+  <section class="hero">
+    <h1>REVIVAL IN KENYA</h1>
+    <p>Uniting the Church, Reviving the Nation through prayer, worship, discipleship, and community transformation.</p>
+  </section>
+  <div class="wrap">
+    <section class="section">
+      <h2 class="section-title">Website Summary</h2>
+      <p class="lead">This home page gives a full snapshot of the ministry: who we are, our mission pillars, key events, recent sermons, gallery highlights, prayer support, and contact information.</p>
+    </section>
+
+    <section class="section grid grid-4">
+      <div class="kpi"><strong>47+</strong><span>Partner Churches</span></div>
+      <div class="kpi"><strong>12</strong><span>Counties Reached</span></div>
+      <div class="kpi"><strong>300+</strong><span>Leaders Trained</span></div>
+      <div class="kpi"><strong>24/7</strong><span>Prayer Coverage</span></div>
+    </section>
+
+    <section class="section grid grid-3">
+      <article class="card"><span class="chip">About</span><h3>Who We Are</h3><p>A Christ-centered movement mobilizing prayer, worship, and discipleship across Kenya.</p></article>
+      <article class="card"><span class="chip">Mission</span><h3>What We Do</h3><p>We build prayer altars, strengthen churches, equip leaders, and champion evangelism.</p></article>
+      <article class="card"><span class="chip">Prayer</span><h3>How We Serve</h3><p>Our intercession team prays with families, youth, churches, and leaders for breakthrough.</p></article>
+    </section>
+
+    <section class="section grid grid-2">
+      <article class="card">
+        <h3>Upcoming Events</h3>
+        <ul class="list">
+          <li>Revival Crusade - Nairobi (May 10-12)</li>
+          <li>National Prayer Summit - Nakuru (June 2-3)</li>
+          <li>Citywide Outreach - Kisumu (June 21)</li>
+          <li>Leaders Equipping Forum - Eldoret (July 6)</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Latest Sermons</h3>
+        <ul class="list">
+          <li>Holy Spirit Revival - Pastor John Kamau</li>
+          <li>Power of Fasting and Prayer - Pastor Sarah Mwangi</li>
+          <li>Walking in Holiness - Bishop David Njoroge</li>
+          <li>Faith That Transforms Society - Pastor Daniel M.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Gallery Preview</h2>
+      <div class="photo-grid">
+        <div class="photo"></div><div class="photo"></div><div class="photo"></div>
+        <div class="photo"></div><div class="photo"></div><div class="photo"></div>
+      </div>
+    </section>
+
+    <section class="section cta-box">
+      <h3>Need Prayer or Want to Partner?</h3>
+      <p>Submit a prayer request, register for events, or connect with our leadership team for collaboration.</p>
+      <a class="btn gold" href="prayer.html">Submit Prayer Request</a>
+      <a class="btn green" href="contact.html" style="margin-left:8px">Contact Team</a>
+    </section>
+  </div>
+  <footer class="footer">Revival in Kenya | Uniting the Church, Reviving the Nation</footer>
+<script>
+(() => {
+  const current = document.body.dataset.page;
+  document.querySelectorAll('a[data-page]').forEach((a) => {
+    if (a.dataset.page === current) a.classList.add('active');
+  });
+})();
+</script>
+
+</body>
+</html>
+
+
+
+

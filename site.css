@@ -1,0 +1,180 @@
+﻿:root {
+  --gold: #f0b53e;
+  --green: #5a9b52;
+  --text: #1d2742;
+  --navy: #1e2f57;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text);
+  background: #fff;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: linear-gradient(90deg, rgba(34, 44, 73, 0.96), rgba(19, 31, 57, 0.96));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(22px, 1.8vw, 34px);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.logo-badge {
+  width: 52px;
+  height: 32px;
+  border-radius: 8px;
+  background: radial-gradient(circle at 50% 50%, #f5d38f, #9f6f31 80%);
+  color: #211f1f;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.menu a {
+  color: #f7f7fa;
+  text-decoration: none;
+  font-weight: 700;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 2px;
+}
+
+.menu a.active,
+.menu a:hover {
+  border-bottom-color: #fff;
+}
+
+.donate {
+  background: var(--green);
+  color: #fff;
+  border: 0;
+  padding: 10px 18px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.hero {
+  min-height: 420px;
+  background-image: linear-gradient(rgba(12, 19, 37, 0.35), rgba(12, 19, 37, 0.35)), url("revival in kenya.png");
+  background-size: cover;
+  background-position: center;
+  display: grid;
+  align-content: center;
+  padding: 34px 40px;
+  color: #fff;
+}
+
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(34px, 4vw, 62px);
+}
+
+.hero p {
+  margin: 0;
+  font-size: clamp(18px, 1.8vw, 30px);
+  max-width: 900px;
+}
+
+main {
+  padding: 34px 24px 44px;
+}
+
+.section-title {
+  margin: 0 0 14px;
+  font-size: clamp(28px, 2.6vw, 42px);
+  color: #1f2e4f;
+}
+
+.lead {
+  margin: 0 0 20px;
+  font-size: clamp(17px, 1.2vw, 22px);
+  line-height: 1.6;
+  max-width: 1100px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: #f5f7fb;
+  border: 1px solid #e5e8f1;
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  color: #1f2e4f;
+}
+
+.card p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.photo {
+  height: 180px;
+  border-radius: 6px;
+  background-image: linear-gradient(rgba(8, 17, 34, 0.2), rgba(8, 17, 34, 0.2)), url("revival in kenya.png");
+  background-size: cover;
+}
+
+.photo:nth-child(2) { background-position: center 62%; }
+.photo:nth-child(3) { background-position: center 56%; }
+.photo:nth-child(4) { background-position: center 47%; }
+.photo:nth-child(5) { background-position: center 38%; }
+.photo:nth-child(6) { background-position: center 28%; }
+
+.footer {
+  background: #132240;
+  color: #fff;
+  text-align: center;
+  padding: 18px;
+}
+
+@media (max-width: 960px) {
+  .grid,
+  .photo-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 700px) {
+  .topbar { justify-content: center; }
+  .menu { justify-content: center; margin-left: 0; }
+  .grid,
+  .photo-grid { grid-template-columns: 1fr; }
+  .hero { padding: 28px 18px; }
+  main { padding: 26px 16px 34px; }
+}
